@@ -1,0 +1,7 @@
+cycle,resource,phase,outcome
+b,objectB,absent,unknown
+a,objectA,present,read
+b,objectB,present,read
+a,objectA,absent,no_read
+a,objectA,restored,read
+b,objectB,restored,read

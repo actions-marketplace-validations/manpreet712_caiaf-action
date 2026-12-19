@@ -1,0 +1,7 @@
+cycle,resource,phase,grants,decision
+a,objectA,present,111,allow
+a,objectA,absent,101,deny
+a,objectA,restored,111,allow
+b,objectB,present,1111,allow
+b,objectB,absent,1101,deny
+b,objectB,restored,1111,allow

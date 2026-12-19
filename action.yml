@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+name: CAIAF Delegated Read Review
+description: Compare a plan, gateway decisions and independent backend outcomes offline. Flag differences and incomplete evidence.
+author: Manpreet Singh Sachdeva
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  plan:
+    description: Workspace-relative path to the planned cycles CSV.
+    required: false
+    default: ''
+  gateway:
+    description: Workspace-relative path to the sanitized gateway CSV.
+    required: false
+    default: ''
+  backend:
+    description: Workspace-relative path to the independent backend outcomes CSV.
+    required: false
+    default: ''
+  demo:
+    description: Choose complete, difference or gap to run a bundled synthetic case without input files.
+    required: false
+    default: ''
+  summary:
+    description: Include aggregate results in the job summary.
+    required: false
+    default: 'true'
+
+outputs:
+  decision:
+    description: MATCH, DIFFERENCE, INCOMPLETE or INVALID.
+    value: ${{ steps.review.outputs.decision }}
+  exit-code:
+    description: 0 for MATCH, 1 for DIFFERENCE, 2 for INCOMPLETE or INVALID.
+    value: ${{ steps.review.outputs.exit-code }}
+  synthetic:
+    description: Whether a bundled demo was selected.
+    value: ${{ steps.review.outputs.synthetic }}
+  planned-cycles:
+    description: Total cycles in the plan.
+    value: ${{ steps.review.outputs.planned-cycles }}
+  complete-cycles:
+    description: Cycles with all three phases conclusively observed.
+    value: ${{ steps.review.outputs.complete-cycles }}
+  differences:
+    description: Phases differing from the rule in complete cycles, empty if none can be scored.
+    value: ${{ steps.review.outputs.differences }}
+  missing-gateway:
+    description: Planned phases without a gateway row.
+    value: ${{ steps.review.outputs.missing-gateway }}
+  gateway-errors:
+    description: Planned phases with an inconclusive gateway decision.
+    value: ${{ steps.review.outputs.gateway-errors }}
+  unknown-backend:
+    description: Backend outcomes explicitly marked unknown.
+    value: ${{ steps.review.outputs.unknown-backend }}
+  missing-backend:
+    description: Planned phases without a backend row.
+    value: ${{ steps.review.outputs.missing-backend }}
+
+runs:
+  using: composite
+  steps:
+    - name: Review sanitized evidence offline
+      id: review
+      shell: bash
+      env:
+        CAIAF_PLAN: ${{ inputs.plan }}
+        CAIAF_GATEWAY: ${{ inputs.gateway }}
+        CAIAF_BACKEND: ${{ inputs.backend }}
+        CAIAF_DEMO: ${{ inputs.demo }}
+        CAIAF_SUMMARY: ${{ inputs.summary }}
+      run: python3 -I -B -S "$GITHUB_ACTION_PATH/run.py"

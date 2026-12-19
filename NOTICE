@@ -1,0 +1,12 @@
+CAIAF Delegated Read Review
+Copyright 2026 Manpreet Singh Sachdeva
+
+Portions of this distribution are derived from the Apache-2.0-licensed
+CAIAF toolkit for delegated Kubernetes reads
+Copyright 2026 Manpreet Singh Sachdeva
+https://github.com/manpreet712/caiaf-toolkit/tree/9affe5537faca1a2fd51eae72c690befc9bfde34
+
+The caiaf_toolkit package retains CSV validation and comparison functions
+from caiaf.py, review_ci.py and join_records.py with imports adjusted for
+the package. Command-line and unrelated reporting code has been omitted.
+The five synthetic CSV files come from examples/join in that release.
