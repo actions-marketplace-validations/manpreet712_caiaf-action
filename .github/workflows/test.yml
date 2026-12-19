@@ -82,3 +82,24 @@ jobs:
                   raise SystemExit(f"{case} did not meet its expected result")
               print(f"{case} verified")
           PY
+
+  pinned-example:
+    name: Check the published example pin
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - name: Run the synthetic example without a checkout
+        id: check
+        uses: manpreet712/caiaf-action@8134fd2b39599a0d17f62d694db5167e0c3016cc
+        with:
+          demo: complete
+      - name: Confirm the example output
+        env:
+          RESULT: ${{ steps.check.outputs.decision }}
+          SYNTHETIC: ${{ steps.check.outputs.synthetic }}
+          EXIT_CODE: ${{ steps.check.outputs.exit-code }}
+        run: |
+          test "$RESULT" = MATCH
+          test "$SYNTHETIC" = true
+          test "$EXIT_CODE" = 0
